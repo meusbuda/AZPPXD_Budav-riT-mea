@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Megjelenés kiválasztása</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 48px 20px;
+            font-family: Arial, sans-serif;
+            background: #f3f5f7;
+            color: #253044;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1, .bevezeto {
+            text-align: center;
+        }
+
+        .bevezeto {
+            line-height: 1.6;
+            margin-bottom: 36px;
+        }
+
+        .valasztek {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .kartya {
+            background: white;
+            border: 2px solid #dce2e8;
+            border-radius: 20px;
+            padding: 18px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: transform .2s;
+        }
+
+            .kartya:hover {
+                transform: translateY(-5px);
+            }
+
+            .kartya:focus-visible {
+                outline: 3px solid #315bce;
+            }
+
+        .elonezet {
+            height: 180px;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .sotet {
+            background: #182235;
+        }
+
+        .pasztell {
+            background: #eef4ec;
+        }
+
+        .szines {
+            background: #f0eafa;
+        }
+
+        .sav {
+            height: 14px;
+            border-radius: 7px;
+            margin-bottom: 16px;
+        }
+
+        .sotet .sav {
+            background: #91b5e8;
+        }
+
+        .pasztell .sav {
+            background: #8db89a;
+        }
+
+        .szines .sav {
+            background: #a17ed4;
+        }
+
+        .sor {
+            height: 28px;
+            border-radius: 7px;
+            margin-top: 12px;
+            background: rgba(255, 255, 255, .65);
+        }
+
+        .sotet .sor {
+            background: #34445e;
+        }
+
+        .szines .sor:nth-child(2) {
+            background: #f4c9ad;
+        }
+
+        .szines .sor:nth-child(3) {
+            background: #bce1d4;
+        }
+
+        .gomb {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #304b67;
+            color: white;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 700px) {
+            .valasztek {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Melyik megjelenést választod?</h1>
+        <p class="bevezeto">
+            Válaszd ki a számodra legkellemesebb felületet!<br>
+            A kérdőív a választott színvilággal jelenik majd meg.
+        </p>
+
+        <div class="valasztek">
+            <a class="kartya"
+               href="{{ url_for('kerdoiv', tema='sotet') }}">
+                <div class="elonezet sotet" aria-hidden="true">
+                    <div class="sav"></div>
+                    <div class="sor"></div>
+                    <div class="sor"></div>
+                    <div class="sor"></div>
+                </div>
+                <h2>Sötét</h2>
+                <p>Mélykék háttér, világos részletek.</p>
+                <span class="gomb">Ezt választom</span>
+            </a>
+
+            <a class="kartya"
+               href="{{ url_for('kerdoiv', tema='pasztell') }}">
+                <div class="elonezet pasztell" aria-hidden="true">
+                    <div class="sav"></div>
+                    <div class="sor"></div>
+                    <div class="sor"></div>
+                    <div class="sor"></div>
+                </div>
+                <h2>Pasztell</h2>
+                <p>Lágy, természetes zöld árnyalatok.</p>
+                <span class="gomb">Ezt választom</span>
+            </a>
+
+            <a class="kartya"
+               href="{{ url_for('kerdoiv', tema='szines') }}">
+                <div class="elonezet szines" aria-hidden="true">
+                    <div class="sav"></div>
+                    <div class="sor"></div>
+                    <div class="sor"></div>
+                    <div class="sor"></div>
+                </div>
+                <h2>Színes</h2>
+                <p>Vidám lila, barack és menta.</p>
+                <span class="gomb">Ezt választom</span>
+            </a>
+        </div>
+    </main>
+</body>
+</html>

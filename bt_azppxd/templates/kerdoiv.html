@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Banki kérdőív</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            --hatter: #eef4ec;
+            --kartya: #ffffff;
+            --szoveg: #253044;
+            --kiemeles: #386447;
+            --keret: #b7c9ba;
+            margin: 0;
+            background: var(--hatter);
+            color: var(--szoveg);
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+            body.sotet {
+                --hatter: #182235;
+                --kartya: #243249;
+                --szoveg: #f3f6fc;
+                --kiemeles: #aacbff;
+                --keret: #627792;
+            }
+
+            body.szines {
+                --hatter: #f0eafa;
+                --kartya: #ffffff;
+                --szoveg: #382650;
+                --kiemeles: #7040a0;
+                --keret: #b598d2;
+                background: linear-gradient( 135deg, #e6dcfa, #ffe2cf, #d9f2e7 );
+                min-height: 100vh;
+            }
+
+                body.szines header {
+                    background: #e6dcfa;
+                }
+
+                body.szines fieldset:nth-of-type(3n+1) {
+                    background: #fff0e3;
+                }
+
+                body.szines fieldset:nth-of-type(3n+2) {
+                    background: #e4f4ed;
+                }
+
+                body.szines fieldset:nth-of-type(3n) {
+                    background: #eee5fa;
+                }
+
+                body.szines button {
+                    background: #7040a0;
+                    color: #ffffff;
+                }
+
+        main {
+            max-width: 900px;
+            margin: auto;
+            padding: 32px 16px 60px;
+        }
+
+        header, fieldset, .tajekoztato {
+            background: var(--kartya);
+            border: 1px solid var(--keret);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 0 0 24px;
+            min-width: 0;
+        }
+
+        h1 {
+            font-size: 26px;
+            line-height: 1.35;
+        }
+
+        h2 {
+            font-size: 21px;
+        }
+
+        legend {
+            float: left;
+            width: 100%;
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .tartalom {
+            clear: both;
+        }
+
+        .utmutato {
+            font-size: 14px;
+            margin: 0 0 16px;
+        }
+
+        .valasz {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 0;
+            cursor: pointer;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            margin-top: 7px;
+            accent-color: var(--kiemeles);
+            flex-shrink: 0;
+        }
+
+        input[type="text"], textarea, select {
+            width: 100%;
+            background: var(--kartya);
+            color: var(--szoveg);
+            border: 1px solid var(--keret);
+            border-radius: 8px;
+            padding: 12px;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .skalasor {
+            padding: 16px 0;
+            border-top: 1px solid var(--keret);
+        }
+
+            .skalasor label {
+                display: block;
+                margin-bottom: 8px;
+            }
+
+        button {
+            background: var(--kiemeles);
+            color: var(--hatter);
+            border: none;
+            border-radius: 10px;
+            padding: 16px 28px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        a {
+            color: var(--kiemeles);
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--kiemeles);
+            outline-offset: 3px;
+        }
+
+        .hiba {
+            background: #fff0f0;
+            color: #8b1824;
+            border: 1px solid #c74350;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+
+<body class="{{ tema }}">
+    <main>
+        <header>
+            <h1>
+                Kérdőív banki értékesítéstámogató és oktató
+                alkalmazás tervezéséhez
+            </h1>
+
+            <p><strong>Kedves Kitöltő!</strong></p>
+
+            <p>
+                Gazdaságinformatikus szakdolgozatom keretében egy webalapú
+                értékesítéstámogató és oktató alkalmazás prototípusát
+                tervezem, elsősorban vállalati ügyintézők és
+                kapcsolattartók számára.
+            </p>
+
+            <p>
+                A kérdőív célja a banki értékesítésben dolgozók
+                munkafolyamatainak, nehézségeinek és fejlesztési
+                igényeinek megismerése. Lakossági és vállalati területen
+                dolgozó kollégák véleményére egyaránt számítok.
+            </p>
+
+            <p>
+                A kitöltés önkéntes, várhatóan 8–10 percet vesz igénybe.
+                Kérlek, ne adj meg nevet, banknevet, ügyféladatot vagy
+                más bizalmas információt. Az eredményeket összesítve
+                használom fel a szakdolgozatban. Nincsenek helyes vagy
+                helytelen válaszok: saját tapasztalataidra vagyok kíváncsi.
+            </p>
+
+            <a href="{{ url_for('kezdo') }}">Megjelenés módosítása</a>
+        </header>
+
+        {% if hibak %}
+        <div class="hiba" role="alert">
+            <strong>Kérlek, ellenőrizd a válaszokat:</strong>
+            <ul>
+                {% for hiba in hibak %}
+                <li>{{ hiba }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('kerdoiv', tema=tema) }}">
+            <input type="hidden" name="tema" value="{{ tema }}">
+            <input type="hidden" name="token" value="{{ token }}">
+
+            {% for k in kerdesek %}
+
+            {% if k.id == 5 %}
+            <div class="tajekoztato">
+                A következő kérdéseknél saját tapasztalataid alapján
+                válaszolj. Ha valamivel nem foglalkozol, válaszd a
+                „Nem releváns / nincs tapasztalatom” lehetőséget.
+            </div>
+            {% endif %}
+
+            {% if k.id == 11 %}
+            <section class="tajekoztato">
+                <h2>A tervezett alkalmazás rövid bemutatása</h2>
+                <p>
+                    Az alkalmazás egy felületen tenné áttekinthetővé
+                    a vállalkozás elérhető cégadatait és pénzügyi
+                    információit. Pénzügyi mutatókat, időbeli
+                    összehasonlításokat, valamint lehetséges értékesítési
+                    irányokat jelenítene meg. Az elemzés kiegészíthető
+                    lenne az ügyfél fejlesztési terveivel, üzleti
+                    tervével és évközi főkönyvi adataival.
+                </p>
+                <p>
+                    Az oktatási funkció magyarázatokkal és gyakorlati
+                    példákkal segítené az adatok értelmezését.
+                    Az alkalmazás az ügyintéző munkáját támogatná;
+                    a javaslatok szakmai ellenőrzést igényelnének.
+                </p>
+            </section>
+            {% endif %}
+
+            <fieldset>
+                <legend>{{ k.id }}. {{ k.cim }}</legend>
+                <div class="tartalom">
+                    <p class="utmutato">{{ k.utmutato }}</p>
+
+                    {% if k.tipus == 'radio' or k.tipus == 'checkbox' %}
+
+                    {% for opcio in k.opciok %}
+                    <label class="valasz">
+                        <input type="{{ k.tipus }}"
+                               name="q{{ k.id }}"
+                               value="{{ opcio }}"
+                               {% if opcio in valaszok.getlist('q' ~ k.id) %}
+                               checked
+                               {% endif %}
+                               {% if k.tipus=='radio' and k.kotelezo %}
+                               required
+                               {% endif %}>
+                        <span>{{ opcio }}</span>
+                    </label>
+                    {% endfor %}
+
+                    {% if k.egyeb %}
+                    <label for="egyeb{{ k.id }}">Egyéb válasz szövege:</label>
+                    <input type="text"
+                           id="egyeb{{ k.id }}"
+                           name="q{{ k.id }}_egyeb"
+                           maxlength="500"
+                           value="{{ valaszok.get('q' ~ k.id ~ '_egyeb', '') }}">
+                    {% endif %}
+
+                    {% elif k.tipus == 'skala' %}
+
+                    {% for sor in k.sorok %}
+                    {% set nev = 'q' ~ k.id ~ '_' ~ loop.index %}
+                    <div class="skalasor">
+                        <label for="{{ nev }}">{{ sor }}</label>
+                        <select id="{{ nev }}" name="{{ nev }}" required>
+                            <option value="">Válassz egy választ!</option>
+                            {% for opcio in k.opciok %}
+                            <option value="{{ opcio }}"
+                                    {% if valaszok.get(nev) == opcio %}
+                                    selected
+                                    {% endif %}>
+                                {{ opcio }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    {% endfor %}
+
+                    {% elif k.tipus == 'szoveg' %}
+
+                    <textarea name="q{{ k.id }}"
+                              aria-label="{{ k.cim }}"
+                              maxlength="2000">{{ valaszok.get('q' ~ k.id, '') }}</textarea>
+
+                    {% endif %}
+                </div>
+            </fieldset>
+            {% endfor %}
+
+            <p>
+                Köszönöm, hogy válaszaiddal segíted a szakdolgozatomat
+                és az alkalmazás megtervezését!
+            </p>
+
+            <button type="submit">Válaszok beküldése</button>
+        </form>
+    </main>
+</body>
+</html>
